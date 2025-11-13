@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/app_bg"
+    android:gravity="center_horizontal"
+    android:padding="32dp"
+    tools:context=".PerfilActivity">
+
+    <ImageView
+        android:layout_width="120dp"
+        android:layout_height="120dp"
+        android:src="@android:drawable/sym_def_app_icon"
+        android:layout_marginTop="48dp"
+        app:tint="@color/brand_primary" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Perfil de Usuario"
+        android:textSize="28sp"
+        android:textColor="@color/text_main"
+        android:textStyle="bold"
+        android:layout_marginTop="24dp"/>
+
+    <TextView
+        android:id="@+id/tvEmailPerfil"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        tools:text="estudiante@st.cl"
+        android:textSize="20sp"
+        android:textColor="@color/text_dim"
+        android:layout_marginTop="8dp"/>
+
+    <Button
+        android:id="@+id/btnCerrarPerfil"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="48dp"
+        app:backgroundTint="@color/brand_primary"
+        android:text="Volver"
+        android:textColor="@color/on_primary"
+        android:textSize="18sp"/>
+
+</LinearLayout>

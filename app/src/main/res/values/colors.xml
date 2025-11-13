@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="app_bg">#121212</color>
+    <color name="brand_primary">#FFD600</color>
+    <color name="brand_primary_dark">#FFC400</color>
+    <color name="accent">#FFD600</color>
+    <color name="surface">#1E1E1E</color>
+    <color name="text_main">#FFFFFF</color>
+    <color name="text_dim">#B3FFFFFF</color>
+    <color name="on_primary">#000000</color>
+    <color name="divider">#33FFFFFF</color>
+
+    <color name="tile_yellow_dark">#FFB300</color>
+    <color name="tile_yellow_light">#FFF176</color>
+    <color name="tile_grey_dark">#212121</color>
+    <color name="tile_grey_light">#424242</color>
+    <color name="tile_white_translucent">#33FFFFFF</color>
+</resources>

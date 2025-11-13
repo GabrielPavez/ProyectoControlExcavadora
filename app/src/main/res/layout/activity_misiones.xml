@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/app_bg"
+    android:padding="16dp"
+    tools:context=".MisionesActivity">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Misiones Diarias"
+        android:textColor="@color/brand_primary"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:layout_marginBottom="24dp"/>
+
+    <CheckBox
+        android:id="@+id/cbMision1"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Misión 1: Iniciar sesión"
+        android:textColor="@color/text_main"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <CheckBox
+        android:id="@+id/cbMision2"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Misión 2: Tomar una fotografía"
+        android:textColor="@color/text_main"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <CheckBox
+        android:id="@+id/cbMision3"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Misión 3: Conectar Bluetooth"
+        android:textColor="@color/text_main"
+        android:textSize="18sp"
+        android:layout_marginBottom="16dp"/>
+
+    <Button
+        android:id="@+id/btnVolverHomeMisiones"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Volver"
+        android:layout_marginTop="32dp"/>
+
+</LinearLayout>
