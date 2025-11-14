@@ -6,7 +6,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
-import android.widget.Toast; // Asegúrate de importar Toast
+import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
@@ -14,8 +14,6 @@ import androidx.appcompat.widget.Toolbar;
 public class HomeActivity extends AppCompatActivity {
 
     private String emailUsuario = "";
-
-    // Todo el código de la cámara del teléfono ya fue eliminado
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -33,41 +31,41 @@ public class HomeActivity extends AppCompatActivity {
         View btnMisiones = findViewById(R.id.btnMisiones);
 
         emailUsuario = getIntent().getStringExtra("email_usuario");
-        if (emailUsuario == null) emailUsuario = "";
+        if (emailUsuario == null) {
+            emailUsuario = "";
+        }
 
-        // Botón de Perfil (Correcto)
+        // Botón de Perfil
         btnPerfil.setOnClickListener(v -> {
             Intent i = new Intent(HomeActivity.this, PerfilActivity.class);
             i.putExtra("email_usuario", emailUsuario);
             startActivity(i);
         });
 
-        // MODIFICADO: Botón "Botones" ahora está inactivo
-        // Los controles de botones están en la misma pantalla que la cámara.
+        // Botón de Botones - Control de la excavadora
         btnBotones.setOnClickListener(v -> {
-            Toast.makeText(this, "Los controles están en 'Tomar Fotografía'", Toast.LENGTH_SHORT).show();
+            Intent i = new Intent(HomeActivity.this, BotonesActivity.class);
+            startActivity(i);
         });
 
-        // MODIFICADO: Botón "Bluetooth" ahora está inactivo
-        // El proyecto usa Wi-Fi, no Bluetooth.
+        // Botón de Control Wifi
         btnControlWifi.setOnClickListener(v -> {
             Toast.makeText(this, "Control por Wi-Fi, Bluetooth no aplica", Toast.LENGTH_SHORT).show();
         });
 
-        // Botón de Control LED (Correcto)
+        // Botón de Control LED
         btnLed.setOnClickListener(v -> {
             Intent i = new Intent(HomeActivity.this, LedControlActivity.class);
             startActivity(i);
         });
 
-        // Botón de Cámara (Correcto)
-        // Este es ahora el botón principal para controlar la excavadora.
+        // Botón de Cámara - Tomar Fotografía
         btnCamara.setOnClickListener(v -> {
-            Intent i = new Intent(HomeActivity.this, BotonesActivity.class);
+            Intent i = new Intent(HomeActivity.this, CameraActivity.class);
             startActivity(i);
         });
 
-        // Botón de Misiones (Correcto)
+        // Botón de Misiones
         btnMisiones.setOnClickListener(v -> {
             Intent i = new Intent(HomeActivity.this, MisionesActivity.class);
             startActivity(i);
