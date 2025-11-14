@@ -5,19 +5,21 @@ import android.widget.Button;
 import android.widget.SeekBar;
 import androidx.appcompat.app.AppCompatActivity;
 
+// Actividad para controlar el LED RGB con SeekBars (barras deslizantes).
 public class LedControlActivity extends AppCompatActivity {
 
-    // --- CONFIGURACIÓN DE RED ---
+    // IP y Puerto del NodeMCU.
     private static final String NODEMCU_IP = "192.168.1.100";
     private static final int NODEMCU_PORT = 80;
-    // -------------------------
 
+    // Cliente de red y SeekBars.
     private NetworkClient networkClient;
     private SeekBar seekBarRed, seekBarGreen, seekBarBlue, seekBarIntensity;
 
     // Almacena los valores actuales
     private int red = 0, green = 0, blue = 0, intensity = 100;
 
+    // Se ejecuta al crear la actividad.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -25,18 +27,19 @@ public class LedControlActivity extends AppCompatActivity {
 
         networkClient = new NetworkClient();
 
-        // 1. Configurar Botón Volver
+        // Configura el botón de volver.
         Button btnVolver = findViewById(R.id.btnVolverHomeLed);
         btnVolver.setOnClickListener(v -> finish());
 
-        // 2. Referenciar SeekBars
+        // Referencia las SeekBars.
         seekBarRed = findViewById(R.id.seekBarRed);
         seekBarGreen = findViewById(R.id.seekBarGreen);
         seekBarBlue = findViewById(R.id.seekBarBlue);
         seekBarIntensity = findViewById(R.id.seekBarIntensity);
 
-        // 3. Crear el listener
+        // Un solo listener para todas las SeekBars.
         SeekBar.OnSeekBarChangeListener listener = new SeekBar.OnSeekBarChangeListener() {
+            // Se llama cuando el usuario mueve cualquier barra.
             @Override
             public void onProgressChanged(SeekBar seekBar, int progress, boolean fromUser) {
                 if (fromUser) {
@@ -49,25 +52,21 @@ public class LedControlActivity extends AppCompatActivity {
             public void onStopTrackingTouch(SeekBar seekBar) {}
         };
 
-        // 4. Asignar el listener
+        // Asigna el listener a todas las barras.
         seekBarRed.setOnSeekBarChangeListener(listener);
         seekBarGreen.setOnSeekBarChangeListener(listener);
         seekBarBlue.setOnSeekBarChangeListener(listener);
         seekBarIntensity.setOnSeekBarChangeListener(listener);
     }
 
-    /**
-     * Lee los valores actuales de todos los SeekBars y envía el comando.
-     */
+    // Lee el valor de todas las barras y envía el comando de LED.
     private void actualizarValoresYEnviarComando() {
         red = seekBarRed.getProgress();
         green = seekBarGreen.getProgress();
         blue = seekBarBlue.getProgress();
         intensity = seekBarIntensity.getProgress();
 
-        // Formato del comando: "LED,1,R,G,B,I" (Led 1, Red, Green, Blue, Intensity)
-        // Debes programar tu NodeMCU para que entienda este formato.
-        // Aquí solo controlo 1 LED, para 4 LEDs deberías diferenciar el comando.
+        // Formato del comando: "LED1,R,G,B,I"
         String comando = String.format("LED1,%d,%d,%d,%d", red, green, blue, intensity);
 
         networkClient.enviarComando(NODEMCU_IP, NODEMCU_PORT, comando);

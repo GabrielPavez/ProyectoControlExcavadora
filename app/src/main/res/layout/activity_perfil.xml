@@ -36,11 +36,43 @@
         android:textColor="@color/text_dim"
         android:layout_marginTop="8dp"/>
 
-    <Button
-        android:id="@+id/btnCerrarPerfil"
+    <EditText
+        android:id="@+id/etNuevaPassword"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="48dp"
+        android:hint="Nueva contraseña (mín. 6)"
+        android:inputType="textPassword"
+        android:textColor="@color/text_main"
+        android:textColorHint="@color/text_dim"
+        android:background="@drawable/bg_edittext_modern"
+        android:padding="16dp"
+        android:layout_marginTop="32dp" />
+
+    <Button
+        android:id="@+id/btnCambiarPass"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:backgroundTint="@color/tile_green"
+        android:text="Guardar Contraseña (Completa Misión)"
+        android:textColor="@color/on_primary"
+        android:textSize="16sp"/>
+
+    <Button
+        android:id="@+id/btnEliminarCuenta"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        app:backgroundTint="@color/tile_pink_dark"
+        android:text="Eliminar Cuenta"
+        android:textColor="@color/on_primary"
+        android:textSize="16sp"/>
+
+    <Button
+        android:id="@+id/btnVolverPerfil"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
         app:backgroundTint="@color/brand_primary"
         android:text="Volver"
         android:textColor="@color/on_primary"

@@ -6,19 +6,25 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
+// Actividad que muestra el progreso de las misiones.
 public class MisionesActivity extends AppCompatActivity {
 
-    // Barras de progreso
+    // Referencias a todas las barras de progreso y textos.
     private ProgressBar progressBarGeneral;
     private ProgressBar progressBarMision1, progressBarMision2, progressBarMision3;
     private ProgressBar progressBarMision4, progressBarMision5, progressBarMision6;
 
-    // TextViews de progreso
     private TextView tvProgresoGeneral, tvMisionesCompletadas;
     private TextView tvProgresoMision1, tvProgresoMision2, tvProgresoMision3;
     private TextView tvProgresoMision4, tvProgresoMision5, tvProgresoMision6;
+    private TextView tvProgresoTextoMision1, tvProgresoTextoMision2, tvProgresoTextoMision3;
+    private TextView tvProgresoTextoMision4, tvProgresoTextoMision5, tvProgresoTextoMision6;
 
-    // Datos de misiones (en una app real, esto vendría de una base de datos o SharedPreferences)
+    // Manager de misiones y array para los datos.
+    private MissionManager missionManager;
+    private Mision[] misiones;
+
+    // Clase interna simple para guardar el estado de una misión.
     private static class Mision {
         int progreso;
         int maximo;
@@ -31,25 +37,18 @@ public class MisionesActivity extends AppCompatActivity {
         }
 
         int getPorcentaje() {
+            if (maximo == 0) return 0;
             return (int) ((progreso * 100.0) / maximo);
         }
     }
 
-    private Mision[] misiones = {
-        new Mision(1, 1),   // Misión 1: Iniciar sesión (completada)
-        new Mision(3, 5),   // Misión 2: Tomar 5 fotografías (3/5)
-        new Mision(3, 10),  // Misión 3: Controlar excavadora 10 veces (3/10)
-        new Mision(0, 7),   // Misión 4: Días consecutivos (0/7)
-        new Mision(5, 20),  // Misión 5: Control LED 20 veces (5/20)
-        new Mision(0, 1)    // Misión 6: Completar perfil (0/1)
-    };
-
+    // Se ejecuta al crear la actividad.
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_misiones);
 
-        // Configurar Toolbar
+        // Configura la barra de herramientas (Toolbar).
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         if (getSupportActionBar() != null) {
@@ -58,20 +57,45 @@ public class MisionesActivity extends AppCompatActivity {
         }
         toolbar.setNavigationOnClickListener(v -> finish());
 
-        // Inicializar vistas
+        missionManager = new MissionManager(this);
         inicializarVistas();
-        
-        // Actualizar progreso
+    }
+
+    // Se ejecuta cada vez que se muestra la actividad.
+    @Override
+    protected void onResume() {
+        super.onResume();
+        // Recarga los datos y actualiza la UI.
+        cargarDatosMisiones();
         actualizarProgreso();
     }
 
+    // Lee los datos guardados (SharedPreferences) y crea la lista de misiones.
+    private void cargarDatosMisiones() {
+        int pLogin = missionManager.getLoginCount();
+        int pCamera = missionManager.getCameraCount();
+        int pExcavator = missionManager.getExcavatorCount();
+        int pDays = missionManager.getConsecutiveDays();
+        int pLed = missionManager.getLedCount();
+        int pProfile = missionManager.getProfileCount();
+
+        // Crea el array de misiones con los datos reales.
+        misiones = new Mision[]{
+                new Mision(pLogin, 1),      // Misión 1: Iniciar sesión
+                new Mision(pCamera, 5),     // Misión 2: Ver cámara 5 veces
+                new Mision(pExcavator, 10), // Misión 3: Controlar excavadora 10 veces
+                new Mision(pDays, 7),       // Misión 4: Días consecutivos 7
+                new Mision(pLed, 20),       // Misión 5: Control LED 20 veces
+                new Mision(pProfile, 1)     // Misión 6: Completar perfil (0/1)
+        };
+    }
+
+    // Conecta todas las variables con sus IDs del layout.
     private void inicializarVistas() {
-        // Barra de progreso general
         progressBarGeneral = findViewById(R.id.progressBarGeneral);
         tvProgresoGeneral = findViewById(R.id.tvProgresoGeneral);
         tvMisionesCompletadas = findViewById(R.id.tvMisionesCompletadas);
 
-        // Barras de progreso individuales
         progressBarMision1 = findViewById(R.id.progressBarMision1);
         progressBarMision2 = findViewById(R.id.progressBarMision2);
         progressBarMision3 = findViewById(R.id.progressBarMision3);
@@ -79,25 +103,36 @@ public class MisionesActivity extends AppCompatActivity {
         progressBarMision5 = findViewById(R.id.progressBarMision5);
         progressBarMision6 = findViewById(R.id.progressBarMision6);
 
-        // TextViews de progreso individuales
         tvProgresoMision1 = findViewById(R.id.tvProgresoMision1);
         tvProgresoMision2 = findViewById(R.id.tvProgresoMision2);
         tvProgresoMision3 = findViewById(R.id.tvProgresoMision3);
         tvProgresoMision4 = findViewById(R.id.tvProgresoMision4);
         tvProgresoMision5 = findViewById(R.id.tvProgresoMision5);
         tvProgresoMision6 = findViewById(R.id.tvProgresoMision6);
+
+        tvProgresoTextoMision1 = findViewById(R.id.tvProgresoTextoMision1);
+        tvProgresoTextoMision2 = findViewById(R.id.tvProgresoTextoMision2);
+        tvProgresoTextoMision3 = findViewById(R.id.tvProgresoTextoMision3);
+        tvProgresoTextoMision4 = findViewById(R.id.tvProgresoTextoMision4);
+        tvProgresoTextoMision5 = findViewById(R.id.tvProgresoTextoMision5);
+        tvProgresoTextoMision6 = findViewById(R.id.tvProgresoTextoMision6);
     }
 
+    // Calcula el progreso general y llama a actualizar cada misión individual.
     private void actualizarProgreso() {
-        // Actualizar misiones individuales
-        actualizarMision(0, progressBarMision1, tvProgresoMision1);
-        actualizarMision(1, progressBarMision2, tvProgresoMision2);
-        actualizarMision(2, progressBarMision3, tvProgresoMision3);
-        actualizarMision(3, progressBarMision4, tvProgresoMision4);
-        actualizarMision(4, progressBarMision5, tvProgresoMision5);
-        actualizarMision(5, progressBarMision6, tvProgresoMision6);
+        if (misiones == null) {
+            cargarDatosMisiones();
+        }
 
-        // Calcular y actualizar progreso general
+        // Actualiza cada fila de misión.
+        actualizarMision(0, progressBarMision1, tvProgresoMision1, tvProgresoTextoMision1);
+        actualizarMision(1, progressBarMision2, tvProgresoMision2, tvProgresoTextoMision2);
+        actualizarMision(2, progressBarMision3, tvProgresoMision3, tvProgresoTextoMision3);
+        actualizarMision(3, progressBarMision4, tvProgresoMision4, tvProgresoTextoMision4);
+        actualizarMision(4, progressBarMision5, tvProgresoMision5, tvProgresoTextoMision5);
+        actualizarMision(5, progressBarMision6, tvProgresoMision6, tvProgresoTextoMision6);
+
+        // Lógica para la barra de progreso general.
         int totalCompletadas = 0;
         int totalMisiones = misiones.length;
         int sumaPorcentajes = 0;
@@ -109,35 +144,39 @@ public class MisionesActivity extends AppCompatActivity {
             sumaPorcentajes += mision.getPorcentaje();
         }
 
-        int porcentajeGeneral = sumaPorcentajes / totalMisiones;
+        int porcentajeGeneral = (totalMisiones > 0) ? (sumaPorcentajes / totalMisiones) : 0;
         progressBarGeneral.setProgress(porcentajeGeneral);
         tvProgresoGeneral.setText(porcentajeGeneral + "%");
         tvMisionesCompletadas.setText(totalCompletadas + " de " + totalMisiones + " misiones completadas");
     }
 
-    private void actualizarMision(int indice, ProgressBar progressBar, TextView tvProgreso) {
+    // Actualiza una fila de misión (barra, porcentaje y texto de conteo).
+    private void actualizarMision(int indice, ProgressBar progressBar, TextView tvProgresoPorcentaje, TextView tvProgresoTexto) {
         Mision mision = misiones[indice];
         int porcentaje = mision.getPorcentaje();
 
         progressBar.setProgress(porcentaje);
-        tvProgreso.setText(porcentaje + "%");
+        tvProgresoPorcentaje.setText(porcentaje + "%");
 
-        // Cambiar color del texto según el estado
-        if (mision.completada) {
-            tvProgreso.setTextColor(getResources().getColor(R.color.tile_green, getTheme()));
-        } else if (porcentaje > 0) {
-            tvProgreso.setTextColor(getResources().getColor(R.color.brand_primary, getTheme()));
-        } else {
-            tvProgreso.setTextColor(getResources().getColor(R.color.text_dim, getTheme()));
+        // Lógica para poner el texto de conteo (ej. "3 de 5 veces").
+        String textoProgreso = "";
+        switch (indice) {
+            case 0: textoProgreso = mision.completada ? "Completado" : "Pendiente"; break;
+            case 1: textoProgreso = mision.progreso + " de 5 veces"; break;
+            case 2: textoProgreso = mision.progreso + " de 10 usos"; break;
+            case 3: textoProgreso = mision.progreso + " de 7 días"; break;
+            case 4: textoProgreso = mision.progreso + " de 20 usos"; break;
+            case 5: textoProgreso = mision.completada ? "Completado" : "Pendiente"; break;
         }
-    }
+        tvProgresoTexto.setText(textoProgreso);
 
-    // Método público para actualizar el progreso de una misión (puede ser llamado desde otras actividades)
-    public void actualizarProgresoMision(int indiceMision, int nuevoProgreso) {
-        if (indiceMision >= 0 && indiceMision < misiones.length) {
-            misiones[indiceMision].progreso = nuevoProgreso;
-            misiones[indiceMision].completada = misiones[indiceMision].progreso >= misiones[indiceMision].maximo;
-            actualizarProgreso();
+        // Cambia el color del texto del porcentaje.
+        if (mision.completada) {
+            tvProgresoPorcentaje.setTextColor(getResources().getColor(R.color.tile_green, getTheme()));
+        } else if (porcentaje > 0) {
+            tvProgresoPorcentaje.setTextColor(getResources().getColor(R.color.brand_primary, getTheme()));
+        } else {
+            tvProgresoPorcentaje.setTextColor(getResources().getColor(R.color.text_dim, getTheme()));
         }
     }
 }

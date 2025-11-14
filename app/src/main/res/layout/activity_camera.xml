@@ -5,41 +5,11 @@
     android:layout_height="match_parent"
     android:background="@color/app_bg">
 
-    <!-- Vista previa de la cámara -->
-    <androidx.camera.view.PreviewView
-        android:id="@+id/previewView"
+    <WebView
+        android:id="@+id/webViewStream"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
-    <!-- Botón para tomar fotografía -->
-    <androidx.cardview.widget.CardView
-        android:id="@+id/btnTomarFoto"
-        android:layout_width="80dp"
-        android:layout_height="80dp"
-        android:layout_centerHorizontal="true"
-        android:layout_alignParentBottom="true"
-        android:layout_marginBottom="40dp"
-        app:cardCornerRadius="40dp"
-        app:cardElevation="8dp"
-        android:clickable="true"
-        android:focusable="true">
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:background="@drawable/bg_button_primary_pressed"
-            android:padding="20dp">
-
-            <ImageView
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:src="@android:drawable/ic_dialog_info"
-                app:tint="@color/on_primary"
-                android:layout_gravity="center"/>
-        </FrameLayout>
-    </androidx.cardview.widget.CardView>
-
-    <!-- Botón Volver -->
     <Button
         android:id="@+id/btnVolverCamera"
         android:layout_width="wrap_content"
@@ -51,4 +21,3 @@
         android:background="@drawable/bg_button_primary_pressed"
         android:textColor="@color/on_primary" />
 </RelativeLayout>
-

@@ -25,7 +25,6 @@
             app:titleCentered="true"
             app:titleTextAppearance="@style/ToolbarTitle"/>
 
-        <!-- Barra de progreso general -->
         <androidx.cardview.widget.CardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -101,7 +100,6 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <!-- Misión 1 -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardMision1"
                 android:layout_width="match_parent"
@@ -172,10 +170,18 @@
                         android:progressDrawable="@drawable/progress_bar_style"
                         android:max="100"
                         android:progress="100"/>
+
+                    <TextView
+                        android:id="@+id/tvProgresoTextoMision1"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="..."
+                        android:textColor="@color/text_dim"
+                        android:textSize="12sp"
+                        android:layout_marginTop="4dp"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Misión 2 -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardMision2"
                 android:layout_width="match_parent"
@@ -201,7 +207,7 @@
                         <ImageView
                             android:layout_width="32dp"
                             android:layout_height="32dp"
-                            android:src="@android:drawable/ic_dialog_info"
+                            android:src="@android:drawable/ic_menu_camera"
                             app:tint="@color/brand_primary"
                             android:layout_marginEnd="12dp"/>
 
@@ -214,7 +220,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Tomar Fotografías"
+                                android:text="Visor de Cámara"
                                 android:textColor="@color/text_main"
                                 android:textSize="18sp"
                                 android:textStyle="bold"/>
@@ -222,7 +228,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Toma 5 fotografías con la excavadora"
+                                android:text="Abre la vista de la cámara 5 veces"
                                 android:textColor="@color/text_dim"
                                 android:textSize="14sp"
                                 android:layout_marginTop="2dp"/>
@@ -248,16 +254,16 @@
                         android:progress="60"/>
 
                     <TextView
+                        android:id="@+id/tvProgresoTextoMision2"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="3 de 5 completadas"
+                        android:text="..."
                         android:textColor="@color/text_dim"
                         android:textSize="12sp"
                         android:layout_marginTop="4dp"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Misión 3 -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardMision3"
                 android:layout_width="match_parent"
@@ -330,16 +336,16 @@
                         android:progress="30"/>
 
                     <TextView
+                        android:id="@+id/tvProgresoTextoMision3"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="3 de 10 completadas"
+                        android:text="..."
                         android:textColor="@color/text_dim"
                         android:textSize="12sp"
                         android:layout_marginTop="4dp"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Misión 4 -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardMision4"
                 android:layout_width="match_parent"
@@ -412,16 +418,16 @@
                         android:progress="0"/>
 
                     <TextView
+                        android:id="@+id/tvProgresoTextoMision4"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="0 de 7 días completados"
+                        android:text="..."
                         android:textColor="@color/text_dim"
                         android:textSize="12sp"
                         android:layout_marginTop="4dp"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Misión 5 -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardMision5"
                 android:layout_width="match_parent"
@@ -494,16 +500,16 @@
                         android:progress="25"/>
 
                     <TextView
+                        android:id="@+id/tvProgresoTextoMision5"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="5 de 20 completadas"
+                        android:text="..."
                         android:textColor="@color/text_dim"
                         android:textSize="12sp"
                         android:layout_marginTop="4dp"/>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Misión 6 -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/cardMision6"
                 android:layout_width="match_parent"
@@ -576,9 +582,10 @@
                         android:progress="0"/>
 
                     <TextView
+                        android:id="@+id/tvProgresoTextoMision6"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Pendiente"
+                        android:text="..."
                         android:textColor="@color/text_dim"
                         android:textSize="12sp"
                         android:layout_marginTop="4dp"/>

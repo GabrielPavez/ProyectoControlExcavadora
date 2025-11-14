@@ -2,6 +2,8 @@ package com.devst.app;
 
 import android.content.Intent;
 import android.net.Uri;
+// Importar Settings
+import android.provider.Settings;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
@@ -10,10 +12,12 @@ import android.widget.Toast;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
+import com.devst.app.MissionManager;
 
 public class HomeActivity extends AppCompatActivity {
 
     private String emailUsuario = "";
+    private MissionManager missionManager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,51 +27,75 @@ public class HomeActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
+        missionManager = new MissionManager(this);
+
         View btnPerfil = findViewById(R.id.btnPerfil);
         View btnBotones = findViewById(R.id.btnBotones);
         View btnControlWifi = findViewById(R.id.btnControlWifi);
         View btnLed = findViewById(R.id.btnLed);
         View btnCamara = findViewById(R.id.btnCamara);
         View btnMisiones = findViewById(R.id.btnMisiones);
+        View btnAdminUsers = findViewById(R.id.btnAdminUsers);
+        View btnGyroTest = findViewById(R.id.btnGyroTest);
+        View btnReportError = findViewById(R.id.btnReportError);
 
         emailUsuario = getIntent().getStringExtra("email_usuario");
         if (emailUsuario == null) {
             emailUsuario = "";
         }
 
-        // Botón de Perfil
+        // --- Listeners ---
+
         btnPerfil.setOnClickListener(v -> {
             Intent i = new Intent(HomeActivity.this, PerfilActivity.class);
             i.putExtra("email_usuario", emailUsuario);
             startActivity(i);
         });
 
-        // Botón de Botones - Control de la excavadora
         btnBotones.setOnClickListener(v -> {
+            missionManager.incrementExcavatorUse();
             Intent i = new Intent(HomeActivity.this, BotonesActivity.class);
             startActivity(i);
         });
 
+        // --- BOTÓN CORREGIDO ---
         // Botón de Control Wifi
         btnControlWifi.setOnClickListener(v -> {
-            Toast.makeText(this, "Control por Wi-Fi, Bluetooth no aplica", Toast.LENGTH_SHORT).show();
+            // Abre la configuración de Wi-Fi del sistema
+            startActivity(new Intent(Settings.ACTION_WIFI_SETTINGS));
         });
+        // --- FIN DE LA CORRECCIÓN ---
 
-        // Botón de Control LED
         btnLed.setOnClickListener(v -> {
+            missionManager.incrementLedControlUse();
             Intent i = new Intent(HomeActivity.this, LedControlActivity.class);
             startActivity(i);
         });
 
-        // Botón de Cámara - Tomar Fotografía
         btnCamara.setOnClickListener(v -> {
+            missionManager.incrementCameraView();
             Intent i = new Intent(HomeActivity.this, CameraActivity.class);
             startActivity(i);
         });
 
-        // Botón de Misiones
         btnMisiones.setOnClickListener(v -> {
             Intent i = new Intent(HomeActivity.this, MisionesActivity.class);
+            startActivity(i);
+        });
+
+        btnAdminUsers.setOnClickListener(v -> {
+            Intent i = new Intent(HomeActivity.this, AdminUsersActivity.class);
+            startActivity(i);
+        });
+
+        btnGyroTest.setOnClickListener(v -> {
+            Intent i = new Intent(HomeActivity.this, GyroTestActivity.class);
+            startActivity(i);
+        });
+
+        btnReportError.setOnClickListener(v -> {
+            Intent i = new Intent(HomeActivity.this, ReportErrorActivity.class);
+            i.putExtra("email_usuario", emailUsuario);
             startActivity(i);
         });
     }
